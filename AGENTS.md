@@ -6,31 +6,31 @@ Bun-workspaces monorepo of OpenCode plugins. Each plugin ships as its own npm pa
 
 ```
 opencode_plugins/
-├── package.json                   # workspace root (private); "workspaces": ["packages/*"]
-├── tsconfig.base.json             # shared TS config; per-package tsconfigs extend it
-├── bunfig.toml                    # [test] preload = ["./test-setup.ts"]
-├── bun.lock                       # committed
-├── script/                        # workspace-level build helpers (build-binaries.ts, …)
-├── examples/oh-my-opencode/       # reference — DO NOT edit, NOT a workspace
+├── package.json                            # workspace root (private); "workspaces": ["packages/*"]
+├── tsconfig.base.json                      # shared TS config; per-package tsconfigs extend it
+├── bunfig.toml                             # [test] preload = ["./test-setup.ts"]
+├── bun.lock                                # committed
+├── script/                                 # workspace-level build helpers (build-binaries.ts, …)
+├── examples/oh-my-opencode/                # reference — DO NOT edit, NOT a workspace
 └── packages/
-    ├── shared/                    # @<scope>/opencode-plugins-shared (internal workspace)
-    │   └── src/                   # plugin-factory, config-loader, logger, hook-guards, jsonc-parser, schema primitives
-    └── <plugin-name>/             # one Bun workspace per plugin; one npm package per plugin
-        ├── package.json           # name: "@<scope>/<plugin>", main: "dist/index.js"
-        ├── tsconfig.json          # extends ../../tsconfig.base.json
+    ├── shared/                             # @<scope>/opencode-plugins-shared (internal workspace)
+    │   └── src/                            # plugin-factory, config-loader, logger, hook-guards, jsonc-parser, schema primitives
+    └── <plugin-name>/                      # one Bun workspace per plugin; one npm package per plugin
+        ├── package.json                    # name: "@<scope>/<plugin>", main: "dist/index.js"
+        ├── tsconfig.json                   # extends ../../tsconfig.base.json
         ├── README.md
         ├── src/
-        │   ├── index.ts           # ONLY default export — the Plugin factory
-        │   ├── plugin-config.ts   # Zod schema + loader (delegates to shared/config-loader)
-        │   ├── hooks/             # per-plugin hooks (optional; flat files or nested dirs)
-        │   ├── tools/             # per-plugin tools (optional)
-        │   ├── features/          # per-plugin feature subsystems (optional)
-        │   ├── cli/               # ONLY if this plugin ships a CLI
-        │   └── shared-internal/   # per-plugin-private helpers
-        ├── bin/<plugin-name>.js   # Node shim — ONLY if this plugin ships a CLI
-        ├── postinstall.mjs        # ONLY if this plugin ships a CLI
-        ├── assets/<name>.schema.json  # committed JSON-Schema (optional, drives IDE autocomplete)
-        └── packages/<plat>-<arch>/    # prebuilt CLI binaries (optional, one per OS/arch)
+        │   ├── index.ts                    # ONLY default export — the Plugin factory
+        │   ├── plugin-config.ts            # Zod schema + loader (delegates to shared/config-loader)
+        │   ├── hooks/                      # per-plugin hooks (optional; flat files or nested dirs)
+        │   ├── tools/                      # per-plugin tools (optional)
+        │   ├── features/                   # per-plugin feature subsystems (optional)
+        │   ├── cli/                        # ONLY if this plugin ships a CLI
+        │   └── shared-internal/            # per-plugin-private helpers
+        ├── bin/<plugin-name>.js            # Node shim — ONLY if this plugin ships a CLI
+        ├── postinstall.mjs                 # ONLY if this plugin ships a CLI
+        ├── assets/<name>.schema.json       # committed JSON-Schema (optional, drives IDE autocomplete)
+        └── packages/<plat>-<arch>/         # prebuilt CLI binaries (optional, one per OS/arch)
 ```
 
 ## Where to put new code
