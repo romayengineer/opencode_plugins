@@ -1,0 +1,3 @@
+[install]
+# peer dependency mode skips peer-dep warnings; safe for workspaces
+peer = true

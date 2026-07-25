@@ -75,7 +75,7 @@ Each `packages/<plugin>/` is published independently to npm under `@<scope>/<plu
 
 - **Bun only** — `bun`, `bunx`, `bun test`. Never `npm` / `yarn` / `pnpm`.
 - `tsconfig.base.json` is authoritative; don't duplicate compilerOptions per package.
-- `types: ["bun-types"]` — **never** `@types/node`.
+- `types: ["bun"]` (from `@types/bun`) — **never** `@types/node`.
 
 ## Loading (consumer-side, for reference)
 

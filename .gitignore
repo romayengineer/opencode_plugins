@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.sisyphus/
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.env
+.env.local
+
+# ignore compiled CLI binaries inside packages/<plugin>/packages/<plat-arch>/bin/
+# (.gitkeep files inside those dirs are still committed)
+packages/*/packages/*/bin/*
+!packages/*/packages/*/bin/.gitkeep
